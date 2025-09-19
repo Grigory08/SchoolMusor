@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include <algorithm>
 #include <cmath>
@@ -124,7 +124,7 @@ public:
         rows_ = other.rows_;
         cols_ = other.cols_;
         data_ = new double[rows_ * cols_];
-        for (int i = 0; i < rows_ * cols_; i++) {
+        for (int i = 0; i < (int)(rows_ * cols_); i++) {
             data_[i] = other.data_[i];
         }
     }
@@ -144,14 +144,14 @@ public:
             cols_ = std::max(cols_, row.size());
         }
         data_ = new double[rows_ * cols_];
-        memset(data_, 0, sizeof(data_));
-        size_t index = 0;
-        size_t cnt = 0;
+        for (int i = 0; i < (int)(rows_ * cols_); i++)data_[i] = 0;
+        int index = 0;
+        int cnt = 0;
         data_[0] = (double)0;
         for (auto row : matrix) {
-            index = cnt * cols_;
-            for (auto i = row.begin(); i != row.end(); i++) {
-                data_[index++] = *i;
+            index = cnt * (int)cols_;
+            for (auto i:row) {
+                data_[index++] = i;
             }
             cnt++;
         }
@@ -292,17 +292,17 @@ void swap(DenseMatrix& first, DenseMatrix& second) {
 
 std::ostream& operator<<(std::ostream& out, DenseMatrix& matrix) {
     out << matrix.rows_ << ' ' << matrix.cols_ << std::endl;
-    for (int i = 0; i < matrix.rows_; i++) {
-        for (int j = 0; j < matrix.cols_; j++) {
-            out << matrix.data_[matrix.index(i, j)] << ' ';
+    for (int i = 0; i < (int)matrix.rows_; i++) {
+        for (int j = 0; j < (int)matrix.cols_; j++) {
+            out << matrix.data_[(int)matrix.index(i, j)] << ' ';
         }
         out << std::endl;
     }
     return out;
 }
 std::istream& operator>>(std::istream& in, DenseMatrix& matrix) {
-    for (int i = 0; i < matrix.rows_; i++) {
-        for (int j = 0; j < matrix.cols_; j++) {
+    for (int i = 0; i < (int)matrix.rows_; i++) {
+        for (int j = 0; j < (int)matrix.cols_; j++) {
             in >> matrix.data_[matrix.index(i, j)];
         }
     }
@@ -311,13 +311,13 @@ std::istream& operator>>(std::istream& in, DenseMatrix& matrix) {
 
 signed main() {
     DenseMatrix matrix1({ {1, 2},{1, 4},{3, 5},{1, 7} });
-    std::cout << matrix1 << '\n';
+    //std::cout << matrix1 << '\n';
 
     DenseMatrix matrix2(4, 2);
-    std::cout << matrix2 << '\n';
+    //std::cout << matrix2 << '\n';
 
     DenseMatrix matrix3(matrix1);
-    std::cout << matrix3 << '\n';
+    //std::cout << matrix3 << '\n';
 
     DenseMatrix sum_12 = matrix1 + matrix2;
     //std::cout << sum_12 << '\n';
@@ -326,10 +326,15 @@ signed main() {
     //std::cout << mult_31 << '\n';
 
     matrix2 -= matrix1;
-    std::cout << matrix2 << '\n';
+    //std::cout << matrix2 << '\n';
 
-    std::cout << matrix1(0, 0);
+    //std::cout << matrix1(0, 0) << '\n';
 
-    MatrixView view1 = matrix1.SubView(0, 0, 1, 1);
+    MatrixView view1 = matrix1.SubView(0, 1, 0, 1);
+
+    std::cout << matrix1 << '\n';
+
+    std::cout << view1.rows() << ' ' << view1.cols() << '\n';
+
     std::cout << view1(0, 0) << '\n';
 }
