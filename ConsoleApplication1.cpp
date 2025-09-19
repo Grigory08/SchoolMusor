@@ -250,7 +250,7 @@ public:
     }
 
     MatrixView SubView(size_t r0, size_t c0, size_t r1, size_t c1) {
-        return MatrixView(data_, r0, r1, (c0 - r0 + 1), (c1 - r1 + 1), rows_, cols_);
+        return MatrixView(data_, r0, c0, (r1 - r0 + 1), (c1 - r0 + 1), rows_, cols_);
     }
     MatrixView row(size_t i) {
         return MatrixView(data_, i, 0, 1, cols_, rows_, cols_);
@@ -260,7 +260,7 @@ public:
     }
 
     ConstMatrixView SubView(size_t r0, size_t c0, size_t r1, size_t c1)const {
-        return ConstMatrixView(data_, r0, r1, (c0 - r0 + 1), (c1 - r1 + 1), rows_, cols_);
+        return ConstMatrixView(data_, r0, r0, (r1 - r0 + 1), (c1 - c0 + 1), rows_, cols_);
     }
     ConstMatrixView row(size_t i)const {
         return ConstMatrixView(data_, i, 0, 1, cols_, rows_, cols_);
@@ -330,7 +330,7 @@ signed main() {
 
     //std::cout << matrix1(0, 0) << '\n';
 
-    MatrixView view1 = matrix1.SubView(0, 1, 0, 1);
+    MatrixView view1 = matrix1.SubView(0, 0, 1, 1);
 
     std::cout << matrix1 << '\n';
 
